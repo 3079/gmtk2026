@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://7clfhr1jiyl0"]
+
+[ext_resource type="Script" uid="uid://cgnvcl4bwjmc4" path="res://Scripts/GameManager.gd" id="1_2c62f"]
+[ext_resource type="Script" uid="uid://56med13pux0a" path="res://Scripts/GridManager.gd" id="2_2c62f"]
+[ext_resource type="Script" uid="uid://dra06bgnx0vy2" path="res://Scripts/InputHandler.gd" id="3_gyfs4"]
+
+[node name="Main Scene" type="Node3D" unique_id=570741406]
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=785995665]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 10, 0)
+projection = 1
+current = true
+size = 5.0
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1222347083]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 3, 0)
+
+[node name="GameManager" type="Node" parent="." unique_id=826927642]
+script = ExtResource("1_2c62f")
+level_radius_list = Array[int]([4, 9, 14])
+
+[node name="HexGrid" type="Node3D" parent="." unique_id=326694462]
+
+[node name="GridManager" type="Node" parent="HexGrid" unique_id=257822800]
+script = ExtResource("2_2c62f")
+radius = 9
+inner_radius = 4
+hex_size = 0.1
+color_inner = Color(0.77756053, 0.9976229, 0.7913829, 1)
+color_border = Color(0.09239703, 0.09239707, 0.09239706, 1)
+
+[node name="Grid" type="Node3D" parent="HexGrid" unique_id=1340591114]
+
+[node name="GridCollider" type="StaticBody3D" parent="HexGrid" unique_id=485883676]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HexGrid/GridCollider" unique_id=1702604920]
+
+[node name="InputHandler" type="Node" parent="." unique_id=1875285357]
+script = ExtResource("3_gyfs4")
+
+[node name="Player" type="Area3D" parent="." unique_id=466380823]
+
+[node name="Sprite3D" type="Sprite3D" parent="Player" unique_id=557867303]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Player" unique_id=1598784220]

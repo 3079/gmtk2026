@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://cisexrrl0qno7"]
+
+[ext_resource type="Script" uid="uid://covqvtbtt8ku0" path="res://Scripts/HexTile.gd" id="1_rrr68"]
+
+[node name="Hex" type="Node3D" unique_id=187341176]
+script = ExtResource("1_rrr68")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=280937923]
