@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://cy0qc7550cl1i"]
+
+[ext_resource type="Script" uid="uid://dkdoigglugjwc" path="res://Scripts/Leaderboard.gd" id="1_n6nvk"]
+
+[node name="Leaderboard" type="Control" unique_id=1215951907]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_n6nvk")
+
+[node name="Elements" type="VBoxContainer" parent="." unique_id=1951417332]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 274.0
+grow_horizontal = 2
+
+[node name="Title" type="Label" parent="Elements" unique_id=320898450]
+layout_mode = 2
+text = "Leaderboard"
+horizontal_alignment = 1
+
+[node name="Top11" type="VBoxContainer" parent="Elements" unique_id=273647319]
+layout_mode = 2
+
+[node name="Loading" type="Label" parent="Elements" unique_id=435947603]
+layout_mode = 2
+text = "Loading..."
+horizontal_alignment = 1
+
+[node name="Error" type="Label" parent="Elements" unique_id=368082768]
+layout_mode = 2
+text = "Connection Error"
+horizontal_alignment = 1

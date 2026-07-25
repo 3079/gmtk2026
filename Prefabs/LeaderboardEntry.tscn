@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://wwig5utwdqb7"]
+
+[ext_resource type="Script" uid="uid://bj75ifr7m32tt" path="res://Scripts/LeaderboardEntry.gd" id="1_nj2hi"]
+
+[node name="Entry" type="HBoxContainer" unique_id=880510992]
+script = ExtResource("1_nj2hi")
+
+[node name="Rank" type="Label" parent="." unique_id=1537294416]
+layout_mode = 2
+text = "1"
+
+[node name="Name" type="Label" parent="." unique_id=2082511935]
+layout_mode = 2
+text = "DEV"
+horizontal_alignment = 1
+
+[node name="Score" type="Label" parent="." unique_id=714918439]
+layout_mode = 2
+text = "10000"
+horizontal_alignment = 2

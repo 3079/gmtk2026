@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://bf3sdcf5ek2ql"]
+
+[ext_resource type="Script" uid="uid://das1gny4jq5h7" path="res://Scripts/PlayerEntry.gd" id="1_0swo8"]
+[ext_resource type="Texture2D" uid="uid://vyfgratgy53s" path="res://Assets/UI/up.png" id="2_hok6j"]
+[ext_resource type="Texture2D" uid="uid://b48cxjxx8otrp" path="res://Assets/UI/down.png" id="3_qv4b5"]
+
+[node name="PlayerEntry" type="HBoxContainer" unique_id=318291811]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_0swo8")
+
+[node name="Rank" type="Label" parent="." unique_id=181065031]
+layout_mode = 2
+text = "5"
+
+[node name="Name" type="RichTextLabel" parent="." unique_id=773579145]
+layout_mode = 2
+text = "DEV"
+
+[node name="SelectUp" type="TextureRect" parent="Name" unique_id=1475835585]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("2_hok6j")
+
+[node name="SelectDown" type="TextureRect" parent="Name" unique_id=1207492793]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("3_qv4b5")
+
+[node name="Score" type="Label" parent="." unique_id=2113413062]
+layout_mode = 2
+text = "2000"
+
+[node name="Frame" type="NinePatchRect" parent="." unique_id=1562968162]
+layout_mode = 2
