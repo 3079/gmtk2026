@@ -419,6 +419,9 @@ func get_ground_spawn_position() -> Vector3:
 			return grid_manager.grid.get_hex_world_coord(h.grid_coordinates).distance_to(player.position) >= 1.2
 	)
 	
+	if candidates.is_empty():
+		return Vector3.INF
+
 	var hex = candidates.pick_random()
 	return hex.position
 
@@ -437,6 +440,9 @@ func get_flying_spawn_position() -> Vector4:
 func spawn_ground_enemy():
 	var pos = get_ground_spawn_position()
 
+	if pos == Vector3.INF:
+		return
+
 	var grunt : Enemy = ground_enemy_prefab.instantiate()
 	grunt.player = player
 	grunt.position = pos
@@ -450,5 +456,5 @@ func spawn_flying_enemy():
 	var fly : Enemy = flying_enemy_prefab.instantiate()
 	fly.player = player
 	fly.position = pos
-	fly.speed *= dir
+	fly.move_speed *= dir
 	add_child(fly)
