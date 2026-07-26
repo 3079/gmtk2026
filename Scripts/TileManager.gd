@@ -17,5 +17,5 @@ func dequeue() -> HexTile:
 # if we gain time, we should remove most recently enqueued tile from the remove_queue
 # and place it in reverse animation queue
 
-func (delta : float):
-     
+# func (delta : float):
+    #  pass

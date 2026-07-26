@@ -9,13 +9,14 @@ var x := Vector3(sin30, 0, 0)
 var z := Vector3(0, 0, cos30)
 var offsets : Array[Vector3] = [x + z, 2 * x, x - z, -x - z, -2 * x, -x + z]
 
-func generate_hex_mesh(hex_size : float, hex_mesh_size : float) -> Mesh:
+func generate_hex_mesh(hex_size : float, hex_mesh_size : float, camera_scale : Vector3) -> Mesh:
 	var st = SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
 
 	st.add_vertex(Vector3(0,0,0))
 
 	for offset in offsets:
+		offset *= camera_scale
 		offset *= hex_size * hex_mesh_size
 		st.add_vertex(Vector3(offset))
 
@@ -47,11 +48,12 @@ func generate_hex_mesh(hex_size : float, hex_mesh_size : float) -> Mesh:
 	
 	return st.commit()
 
-func add_hex_faces(faces : PackedVector3Array, center : Vector3, hex_size : float):
+func add_hex_faces(faces : PackedVector3Array, center : Vector3, hex_size : float, camera_scale : Vector3):
 	var vertices : Array[Vector3] = []
 	vertices.append(center)
 
 	for offset in offsets:
+		# vertices.append(center + offset * hex_size * camera_scale)
 		vertices.append(center + offset * hex_size)
 
 	for i in range(6):

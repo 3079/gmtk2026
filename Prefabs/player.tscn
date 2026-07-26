@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://c34qy1bvchy88"]
+
+[ext_resource type="Script" uid="uid://d0xxffm7r3bwc" path="res://Scripts/PlayerController.gd" id="1_5wxv7"]
+[ext_resource type="Texture2D" uid="uid://ciuxyaoktugh5" path="res://icon.svg" id="2_i3pqv"]
+[ext_resource type="Script" uid="uid://jklead2lex8v" path="res://Scripts/OutOfBoundsCheck.gd" id="3_y5hcb"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_3ro3d"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_8mm7a"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_3ro3d"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_rf1wj"]
+
+[node name="Player" type="CharacterBody3D" unique_id=2012083155]
+collision_mask = 6
+script = ExtResource("1_5wxv7")
+
+[node name="Shield" type="Sprite3D" parent="." unique_id=1873044023]
+transform = Transform3D(0.25, 0, 0, 0, 0.25, 0, 0, 0, 0.25, 0, 0.011, 0)
+modulate = Color(1, 1, 1, 0.39215687)
+axis = 1
+texture = ExtResource("2_i3pqv")
+
+[node name="Sprite" type="Sprite3D" parent="." unique_id=1244274085]
+transform = Transform3D(0.15, 0, 0, 0, 0.15, 0, 0, 0, 0.15, 0, 0.01, 0)
+axis = 1
+texture = ExtResource("2_i3pqv")
+
+[node name="AnimSorite" type="AnimatedSprite3D" parent="." unique_id=172472308]
+visible = false
+sprite_frames = SubResource("SpriteFrames_3ro3d")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1485087566]
+transform = Transform3D(0.15, 0, 0, 0, 0.15, 0, 0, 0, 0.15, 0, 0, 0)
+shape = SubResource("SphereShape3D_8mm7a")
+
+[node name="OutOfBoundsCheck" type="Area3D" parent="CollisionShape3D" unique_id=961523312]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
+collision_layer = 8
+collision_mask = 2
+script = ExtResource("3_y5hcb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CollisionShape3D/OutOfBoundsCheck" unique_id=327527097]
+shape = SubResource("SphereShape3D_3ro3d")
+debug_color = Color(0.9724451, 0, 0.4427883, 0.41960785)
+
+[node name="Hurtbox" type="Area3D" parent="." unique_id=1880974399]
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0, 0, 0)
+collision_layer = 64
+collision_mask = 20
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hurtbox" unique_id=1247508869]
+shape = SubResource("SphereShape3D_rf1wj")
+debug_color = Color(0.66723204, 0.5112338, 0, 0.41960785)

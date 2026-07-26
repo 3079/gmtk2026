@@ -1,10 +1,13 @@
 [gd_scene format=3 uid="uid://7clfhr1jiyl0"]
 
-[ext_resource type="Script" uid="uid://cgnvcl4bwjmc4" path="res://Scripts/GameManager.gd" id="1_2c62f"]
+[ext_resource type="Script" uid="uid://ckqpdseqi1itq" path="res://Scripts/Main.gd" id="1_8mm7a"]
 [ext_resource type="Script" uid="uid://56med13pux0a" path="res://Scripts/GridManager.gd" id="2_2c62f"]
 [ext_resource type="Script" uid="uid://dra06bgnx0vy2" path="res://Scripts/InputHandler.gd" id="3_gyfs4"]
+[ext_resource type="PackedScene" uid="uid://c34qy1bvchy88" path="res://Prefabs/player.tscn" id="4_d5x1h"]
+[ext_resource type="PackedScene" uid="uid://dir16bvju0fj2" path="res://Prefabs/flying_enemy.tscn" id="6_nfk4m"]
 
 [node name="Main Scene" type="Node3D" unique_id=570741406]
+script = ExtResource("1_8mm7a")
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=785995665]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 10, 0)
@@ -15,31 +18,31 @@ size = 5.0
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1222347083]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 3, 0)
 
-[node name="GameManager" type="Node" parent="." unique_id=826927642]
-script = ExtResource("1_2c62f")
-level_radius_list = Array[int]([4, 9, 14])
-
 [node name="HexGrid" type="Node3D" parent="." unique_id=326694462]
 
 [node name="GridManager" type="Node" parent="HexGrid" unique_id=257822800]
 script = ExtResource("2_2c62f")
-radius = 9
-inner_radius = 4
+level_radius_list = Array[int]([4, 9, 14])
 hex_size = 0.1
+oob_hex_size_modifier = 0.65
 color_inner = Color(0.77756053, 0.9976229, 0.7913829, 1)
 color_border = Color(0.09239703, 0.09239707, 0.09239706, 1)
+color_select = Color(0.6455512, 2.5629624e-06, 4.813075e-07, 1)
 
 [node name="Grid" type="Node3D" parent="HexGrid" unique_id=1340591114]
 
 [node name="GridCollider" type="StaticBody3D" parent="HexGrid" unique_id=485883676]
+collision_layer = 2
+collision_mask = 13
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="HexGrid/GridCollider" unique_id=1702604920]
+debug_fill = false
 
 [node name="InputHandler" type="Node" parent="." unique_id=1875285357]
 script = ExtResource("3_gyfs4")
 
-[node name="Player" type="Area3D" parent="." unique_id=466380823]
+[node name="Player" parent="." unique_id=2012083155 instance=ExtResource("4_d5x1h")]
+speed = 3.0
 
-[node name="Sprite3D" type="Sprite3D" parent="Player" unique_id=557867303]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Player" unique_id=1598784220]
+[node name="FlyingEnemy" parent="." unique_id=795946963 instance=ExtResource("6_nfk4m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2.25)
