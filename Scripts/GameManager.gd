@@ -3,12 +3,14 @@ extends Node
 var grid_manager : GridManager
 
 # time in ms
-@export var total_time : float = 60000.0
+var total_time : float
 @export var tile_time : float = 250.0
 @export var oob_penalty : int = 3
 @export var score_per_hex : int = 10
 @export var score_per_second : int = 10
 @export_range(-1, 1000) var score_multiplier_max : int = -1
+@export var ground_enemy_respawn_time : float = 3000.0
+@export var flying_enemy_respawn_time : float = 5000.0
 var game_active : bool
 var hex_timer : float = 0
 var time_score_timer : float = 0
@@ -38,6 +40,13 @@ var center_hexes : int
 # total number of hexes in a segment s = (N - n) / k = (R * (R + 1) - r * (r + 1)) / 2
 
 var enemies : Array[Enemy] = []
+var player : PlayerController
+
+@onready var ground_enemy_prefab = preload("res://Prefabs/ground_enemy.tscn")
+@onready var flying_enemy_prefab = preload("res://Prefabs/flying_enemy.tscn")
+
+var ground_enemy_timer : float
+var flying_enemy_timer : float
 
 signal game_start
 signal game_over
@@ -247,7 +256,9 @@ func calculate_current_tile() -> int:
 	else:
 		return curr_tile
 
-func initialize(manager : GridManager):
+func initialize(manager : GridManager, playr : PlayerController):
+	player = playr
+
 	grid_manager = manager
 	level_radius_list = grid_manager.level_radius_list.duplicate()
 
@@ -263,8 +274,12 @@ func initialize(manager : GridManager):
 	curr_ring = outer_radius
 	curr_tile = curr_ring
 
+	ground_enemy_timer = ground_enemy_respawn_time
+	flying_enemy_timer = flying_enemy_respawn_time
+
 	# segment_hex_count = (outer_radius * (outer_radius + 1) - inner_radius * (inner_radius + 1)) / 2
 	hex_count = 3 * outer_radius * (outer_radius + 1) + 1
+	total_time = hex_count * tile_time
 	inner_radius_hex_count = 3 * inner_radius * (inner_radius + 1) + 1
 	segment_hex_count = (hex_count - inner_radius_hex_count) / 6
 
@@ -296,6 +311,16 @@ func calculate_time(delta : float):
 	if time_score_timer <= 0.0:
 		time_score_timer += 1000.0 / score_per_second
 		on_add_score(1)
+
+	ground_enemy_timer -= time_passed
+	if ground_enemy_timer <= 0:
+		ground_enemy_timer += ground_enemy_respawn_time
+		spawn_ground_enemy()
+
+	flying_enemy_timer -= time_passed
+	if flying_enemy_timer <= 0:
+		flying_enemy_timer += flying_enemy_respawn_time
+		spawn_flying_enemy()
 
 	total_time += time_to_add - time_passed
 	if total_time <= 0.0:
@@ -382,3 +407,43 @@ func on_game_over():
 	print("GAME OVER")
 	game_active = false
 	game_over.emit()
+
+func get_ground_spawn_position() -> Vector3:
+	var candidates = grid_manager.grid.active_hexes.filter(
+		func(h):
+			return grid_manager.grid.get_hex_world_coord(h.grid_coordinates).distance_to(player.position) >= 1.2
+	)
+	
+	var hex = candidates.pick_random()
+	return hex.position
+
+var flying_enemy_counter : int = 0
+func get_flying_spawn_position() -> Vector4:
+	var spawn_radius = (outer_radius + 2) * grid_manager.hex_size * Vector3.FORWARD
+
+	var direction = flying_enemy_counter
+	var spawn_rotation = PI * 0.5 * (flying_enemy_counter)
+	flying_enemy_counter = (flying_enemy_counter + 1) % 4
+
+	var pos = spawn_radius.rotated(Vector3.UP, spawn_rotation)
+
+	return Vector4(pos.x, pos.y, pos.z, -(direction % 2 - 1))
+
+func spawn_ground_enemy():
+	var pos = get_ground_spawn_position()
+
+	var grunt : Enemy = ground_enemy_prefab.instantiate()
+	grunt.player = player
+	grunt.position = pos
+	add_child(grunt)
+
+func spawn_flying_enemy():
+	var fpos = get_flying_spawn_position()
+	var pos = Vector3(fpos.x, fpos.y, fpos.z)
+	var dir = fpos.w
+
+	var fly : Enemy = flying_enemy_prefab.instantiate()
+	fly.player = player
+	fly.position = pos
+	fly.speed *= dir
+	add_child(fly)

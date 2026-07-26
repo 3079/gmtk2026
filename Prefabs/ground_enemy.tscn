@@ -11,12 +11,12 @@
 
 [node name="GroundEnemy" type="CharacterBody3D" unique_id=795946963]
 collision_layer = 4
-collision_mask = 5
+collision_mask = 7
 script = ExtResource("1_lbrrs")
 health = 5
 touch_damage = 5
 hex_reward = 6
-move_speed = 1.5
+move_speed = 1.0
 rotation_speed = 15.0
 repulsion_radius = 1.0
 repulsion_force = 0.2

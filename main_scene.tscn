@@ -4,7 +4,6 @@
 [ext_resource type="Script" uid="uid://56med13pux0a" path="res://Scripts/GridManager.gd" id="2_2c62f"]
 [ext_resource type="Script" uid="uid://dra06bgnx0vy2" path="res://Scripts/InputHandler.gd" id="3_gyfs4"]
 [ext_resource type="PackedScene" uid="uid://c34qy1bvchy88" path="res://Prefabs/player.tscn" id="4_d5x1h"]
-[ext_resource type="PackedScene" uid="uid://dir16bvju0fj2" path="res://Prefabs/flying_enemy.tscn" id="6_nfk4m"]
 
 [node name="Main Scene" type="Node3D" unique_id=570741406]
 script = ExtResource("1_8mm7a")
@@ -44,6 +43,3 @@ script = ExtResource("3_gyfs4")
 
 [node name="Player" parent="." unique_id=2012083155 instance=ExtResource("4_d5x1h")]
 speed = 3.0
-
-[node name="FlyingEnemy" parent="." unique_id=795946963 instance=ExtResource("6_nfk4m")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2.25)

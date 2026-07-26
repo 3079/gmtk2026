@@ -27,7 +27,8 @@ var curr_health : int
 func _ready():
 	curr_health = health
 	GameManager.register_enemy(self)
-	player = get_parent().get_node("Player")
+	# player = get_parent().get_node("Player")
+	# player = get_node("../Player")
 	near_enemy_detector.scale = repulsion_radius * Vector3.ONE
 
 
@@ -54,6 +55,7 @@ func _physics_process(delta : float):
 		return
 	apply_rotation(delta)
 	move_and_slide()
+	global_position.y = 0.0
 
 func update_directions():
 	pass

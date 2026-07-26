@@ -16,7 +16,7 @@ var projectile_prefab = preload("res://Prefabs/projectile.tscn")
 var shot_timer : float = 0.0
 
 @export_category("Other Settings")
-@export_range(0.0, 5.0) var invulnurability_time : float = 2.0
+@export_range(0.0, 5.0) var invulnurability_time : float = 1.0
 var invulnerability_timer : float = 0.0
 var invulnerable : bool = false 
 @onready var shield_sprite : Sprite3D = $Shield
