@@ -37,6 +37,8 @@ var center_hexes : int
 # total number of outer segments k = 6
 # total number of hexes in a segment s = (N - n) / k = (R * (R + 1) - r * (r + 1)) / 2
 
+var endsong = preload("res://MusicManager/EndSong.tres")
+
 var enemies : Array[Enemy] = []
 
 signal game_start
@@ -265,6 +267,7 @@ func initialize(manager : GridManager):
 
 	# segment_hex_count = (outer_radius * (outer_radius + 1) - inner_radius * (inner_radius + 1)) / 2
 	hex_count = 3 * outer_radius * (outer_radius + 1) + 1
+	total_time = hex_count * tile_time
 	inner_radius_hex_count = 3 * inner_radius * (inner_radius + 1) + 1
 	segment_hex_count = (hex_count - inner_radius_hex_count) / 6
 
@@ -298,6 +301,8 @@ func calculate_time(delta : float):
 		on_add_score(1)
 
 	total_time += time_to_add - time_passed
+	MusicManager.Intensity = 1.0 - total_time / (hex_count * tile_time)
+	print_debug(MusicManager.Intensity)
 	if total_time <= 0.0:
 		pass
 		# game over should be handled when the final tile is removed instead of checking the timer
@@ -379,6 +384,7 @@ func on_start_game():
 	game_start.emit()
 
 func on_game_over():
+	MusicManager.PlaySongNow(endsong)
 	print("GAME OVER")
 	game_active = false
 	game_over.emit()

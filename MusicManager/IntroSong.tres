@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="OvaniSong" format=3 uid="uid://bbifdo0ycr76h"]
+
+[ext_resource type="AudioStream" uid="uid://ds1ovo4s26a0c" path="res://Assets/Music/intro.mp3" id="1_nahy6"]
+[ext_resource type="Script" uid="uid://d104ltug6sejb" path="res://MusicManager/OvaniSong.gd" id="2_d1aj5"]
+
+[resource]
+script = ExtResource("2_d1aj5")
+Loop30 = ExtResource("1_nahy6")
+metadata/_custom_type_script = "uid://d104ltug6sejb"

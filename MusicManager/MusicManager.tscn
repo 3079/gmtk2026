@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://dw6v0m70ty8p7"]
+
+[ext_resource type="Script" uid="uid://5gcr3ewidyes" path="res://MusicManager/OvaniPlayer.gd" id="1_8g478"]
+[ext_resource type="Script" uid="uid://d104ltug6sejb" path="res://MusicManager/OvaniSong.gd" id="2_4rpim"]
+[ext_resource type="Resource" uid="uid://c4daqib15010x" path="res://MusicManager/GameSong.tres" id="3_bjvah"]
+
+[node name="MusicManager" type="Node" unique_id=1484739637]
+script = ExtResource("1_8g478")
+QueuedSongs = Array[ExtResource("2_4rpim")]([ExtResource("3_bjvah")])
+Volume = -20.0
+Intensity = 0.455
+LoopQueue = true
