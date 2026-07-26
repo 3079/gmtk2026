@@ -39,6 +39,8 @@ var center_hexes : int
 # total number of outer segments k = 6
 # total number of hexes in a segment s = (N - n) / k = (R * (R + 1) - r * (r + 1)) / 2
 
+var endsong = preload("res://MusicManager/EndSong.tres")
+
 var enemies : Array[Enemy] = []
 var player : PlayerController
 
@@ -323,6 +325,8 @@ func calculate_time(delta : float):
 		spawn_flying_enemy()
 
 	total_time += time_to_add - time_passed
+	MusicManager.Intensity = 1.0 - total_time / (hex_count * tile_time)
+	print_debug(MusicManager.Intensity)
 	if total_time <= 0.0:
 		pass
 		# game over should be handled when the final tile is removed instead of checking the timer
@@ -404,6 +408,7 @@ func on_start_game():
 	game_start.emit()
 
 func on_game_over():
+	MusicManager.PlaySongNow(endsong)
 	print("GAME OVER")
 	game_active = false
 	game_over.emit()
