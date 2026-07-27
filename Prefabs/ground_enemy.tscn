@@ -2,6 +2,26 @@
 
 [ext_resource type="Script" uid="uid://b70fea71ijaq8" path="res://Scripts/GroundEnemy.gd" id="1_lbrrs"]
 [ext_resource type="Texture2D" uid="uid://ciuxyaoktugh5" path="res://icon.svg" id="1_leowk"]
+[ext_resource type="Texture2D" uid="uid://cno6n8thqwao2" path="res://Assets/Sprites/crawling-1.png" id="2_16txq"]
+[ext_resource type="Texture2D" uid="uid://dcw2kdxtwjuiq" path="res://Assets/Sprites/crawling-2.png" id="3_hu8ir"]
+[ext_resource type="Texture2D" uid="uid://6rjblxfald0y" path="res://Assets/Sprites/crawling-3.png" id="4_1xgbh"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_3ro3d"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_16txq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_hu8ir")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_1xgbh")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_lgw76"]
 
@@ -21,8 +41,15 @@ rotation_speed = 15.0
 repulsion_radius = 1.0
 repulsion_force = 0.2
 
+[node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="." unique_id=1662009390]
+transform = Transform3D(0.125, 0, 0, 0, 0.125, 0, 0, 0, 0.125, 0, 0.01, -0.025)
+axis = 1
+sprite_frames = SubResource("SpriteFrames_3ro3d")
+autoplay = "default"
+
 [node name="Sprite3D2" type="Sprite3D" parent="." unique_id=979314736]
 transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0, 0.01, 0)
+visible = false
 axis = 1
 texture = ExtResource("1_leowk")
 

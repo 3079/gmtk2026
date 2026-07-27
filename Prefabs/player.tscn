@@ -1,7 +1,8 @@
 [gd_scene format=3 uid="uid://c34qy1bvchy88"]
 
 [ext_resource type="Script" uid="uid://d0xxffm7r3bwc" path="res://Scripts/PlayerController.gd" id="1_5wxv7"]
-[ext_resource type="Texture2D" uid="uid://ciuxyaoktugh5" path="res://icon.svg" id="2_i3pqv"]
+[ext_resource type="Texture2D" uid="uid://6pgipoxyb0xb" path="res://Assets/Sprites/tile.png" id="2_2nftw"]
+[ext_resource type="Texture2D" uid="uid://c0e866qsidq4r" path="res://Assets/Sprites/right.png" id="3_knrd4"]
 [ext_resource type="Script" uid="uid://jklead2lex8v" path="res://Scripts/OutOfBoundsCheck.gd" id="3_y5hcb"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_3ro3d"]
@@ -17,15 +18,15 @@ collision_mask = 6
 script = ExtResource("1_5wxv7")
 
 [node name="Shield" type="Sprite3D" parent="." unique_id=1873044023]
-transform = Transform3D(0.25, 0, 0, 0, 0.25, 0, 0, 0, 0.25, 0, 0.011, 0)
-modulate = Color(1, 1, 1, 0.39215687)
+transform = Transform3D(0.085, 0, 0, 0, 0.085, 0, 0, 0, 0.085, 0, 0.011, 0)
+modulate = Color(0.30730477, 1, 0.8301517, 0.39215687)
 axis = 1
-texture = ExtResource("2_i3pqv")
+texture = ExtResource("2_2nftw")
 
 [node name="Sprite" type="Sprite3D" parent="." unique_id=1244274085]
-transform = Transform3D(0.15, 0, 0, 0, 0.15, 0, 0, 0, 0.15, 0, 0.01, 0)
+transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0, 0.01, 0)
 axis = 1
-texture = ExtResource("2_i3pqv")
+texture = ExtResource("3_knrd4")
 
 [node name="AnimSorite" type="AnimatedSprite3D" parent="." unique_id=172472308]
 visible = false

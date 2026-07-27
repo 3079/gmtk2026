@@ -427,7 +427,7 @@ func get_ground_spawn_position() -> Vector3:
 
 var flying_enemy_counter : int = 0
 func get_flying_spawn_position() -> Vector4:
-	var spawn_radius = (outer_radius + 2) * grid_manager.hex_size * Vector3.FORWARD
+	var spawn_radius = (outer_radius + 4) * grid_manager.hex_size * Vector3.FORWARD
 
 	var direction = flying_enemy_counter
 	var spawn_rotation = PI * 0.5 * (flying_enemy_counter)
@@ -435,7 +435,7 @@ func get_flying_spawn_position() -> Vector4:
 
 	var pos = spawn_radius.rotated(Vector3.UP, spawn_rotation)
 
-	return Vector4(pos.x, pos.y, pos.z, -(direction % 2 - 1))
+	return Vector4(pos.x, pos.y, pos.z, -((direction % 2) * 2 - 1))
 
 func spawn_ground_enemy():
 	var pos = get_ground_spawn_position()

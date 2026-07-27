@@ -53,7 +53,7 @@ func _process(delta : float):
 func _physics_process(delta : float):
 	if !GameManager.game_active:
 		return
-	apply_rotation(delta)
+	# apply_rotation(delta)
 	move_and_slide()
 	global_position.y = 0.0
 

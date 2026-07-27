@@ -6,4 +6,5 @@
 [resource]
 script = ExtResource("2_d1aj5")
 Loop30 = ExtResource("1_nahy6")
+SongMode = 1
 metadata/_custom_type_script = "uid://d104ltug6sejb"

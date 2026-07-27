@@ -20,12 +20,14 @@ var shot_timer : float = 0.0
 var invulnerability_timer : float = 0.0
 var invulnerable : bool = false 
 @onready var shield_sprite : Sprite3D = $Shield
+@onready var sprite : Sprite3D = $Sprite 
 
 @onready var camera : Camera3D = get_parent().get_node("Camera3D")
 @onready var hurtbox : Area3D = $Hurtbox
 
 var prev_mouse_look_dir : Vector2 = Vector2.RIGHT
 var look_dir : Vector2 = Vector2.UP
+var look_direction := Vector3.ZERO
 
 var game_active : bool
 
@@ -81,7 +83,13 @@ func _physics_process(delta : float):
 	if look_dir != Vector2.ZERO:
 		var look_target = Vector3(look_dir.x, 0, look_dir.y).normalized()
 		var target_angle = atan2(look_target.x, look_target.z) + PI
-		rotation.y = target_angle
+		look_direction.y = target_angle
+		print("look angle: %f" % [rad_to_deg(target_angle)])
+		if target_angle < PI:
+			sprite.flip_h = true
+		else:
+			sprite.flip_h = false 
+		# rotation.y = target_angle
 
 	move_and_slide()
 	check_collisions()
@@ -102,7 +110,7 @@ func _process(delta: float):
 	
 func shoot():
 	var projectile : Projectile = projectile_prefab.instantiate()
-	projectile.initialize(position - 0.075 * transform.basis.z, rotation, projectile_speed, projectile_damage, projectile_lifetime, projectile_collision_mask)
+	projectile.initialize(position - 0.075 * transform.basis.z, look_direction, projectile_speed, projectile_damage, projectile_lifetime, projectile_collision_mask)
 	# trigger shoot signal
 	get_parent().add_child(projectile)
 

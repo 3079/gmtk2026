@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dir16bvju0fj2"]
 
 [ext_resource type="Script" uid="uid://c3p5sd71bk2ln" path="res://Scripts/FlyingEnemy.gd" id="1_lbcmh"]
-[ext_resource type="Texture2D" uid="uid://ciuxyaoktugh5" path="res://icon.svg" id="2_7ynt1"]
+[ext_resource type="Texture2D" uid="uid://bc2umaf62own" path="res://Assets/Sprites/floating_crystal.png" id="2_lbcmh"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_lgw76"]
 
@@ -13,8 +13,6 @@
 collision_layer = 4
 collision_mask = 5
 script = ExtResource("1_lbcmh")
-movement_center = null
-movement_radius = null
 shooting_speed = 3.0
 projectile_speed = 5.0
 projectile_damage = 3
@@ -23,14 +21,13 @@ health = 3
 touch_damage = 2
 hex_reward = 8
 move_speed = 1.0
-rotation_speed = null
 repulsion_radius = 1.0
 repulsion_force = 0.2
 
 [node name="Sprite3D2" type="Sprite3D" parent="." unique_id=979314736]
-transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0, 0.01, 0)
+transform = Transform3D(0.15, 0, 0, 0, 0.15, 0, 0, 0, 0.15, 0, 0.01, -0.05)
 axis = 1
-texture = ExtResource("2_7ynt1")
+texture = ExtResource("2_lbcmh")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=823925665]
 transform = Transform3D(0.15, 0, 0, 0, 0.15, 0, 0, 0, 0.15, 0, 0, 0)
